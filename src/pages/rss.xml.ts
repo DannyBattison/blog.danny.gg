@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
   return rss({
-    title: 'blog.danny.gg',
+    title: 'Side Quests',
     description: 'Side projects, AI workflows, and reverse engineering games, by Danny Battison.',
     site: context.site!,
     items: posts.map((p) => ({
