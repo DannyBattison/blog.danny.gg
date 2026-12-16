@@ -26,9 +26,5 @@ const configured = Boolean(repo && repoId && categoryId);
       crossorigin="anonymous"
       async
     />
-  ) : (
-    <p class="muted">
-      // comments disabled: set PUBLIC_GISCUS_* env vars (see .env.example)
-    </p>
-  )
+  ) : null
 }
