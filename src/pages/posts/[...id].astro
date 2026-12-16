@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Giscus from '../../components/Giscus.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(post);
+const date = post.data.date.toISOString().slice(0, 10);
+---
+
+<Base title={post.data.title} description={post.data.description} file={`${post.id}.md`}>
+  <article>
+    <header class="post-head">
+      <h1>{post.data.title}</h1>
+      <p class="muted">
+        <time datetime={date}>{date}</time>
+        {post.data.tags.map((t) => <span class="tag">#{t}</span>)}
+      </p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+  <section class="comments">
+    <h2>// comments</h2>
+    <Giscus />
+  </section>
+</Base>

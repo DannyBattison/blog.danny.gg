@@ -1,0 +1,33 @@
+/* Custom giscus theme matching danny.gg. Must be served over https in production. */
+main {
+  --color-prettylights-syntax-comment: #9a8fb0;
+  --color-btn-text: #ece6f7;
+  --color-btn-bg: #1a1226;
+  --color-btn-border: #2c1f40;
+  --color-btn-hover-bg: #2c1f40;
+  --color-btn-hover-border: #9b5cff;
+  --color-btn-primary-text: #fff;
+  --color-btn-primary-bg: #5b21b6;
+  --color-btn-primary-border: #9b5cff;
+  --color-btn-primary-hover-bg: #9b5cff;
+  --color-btn-primary-hover-border: #c29bff;
+  --color-btn-selected-bg: #110c1a;
+  --color-fg-default: #ece6f7;
+  --color-fg-muted: #9a8fb0;
+  --color-fg-subtle: #9a8fb0;
+  --color-canvas-default: #110c1a;
+  --color-canvas-overlay: #1a1226;
+  --color-canvas-inset: #07050b;
+  --color-canvas-subtle: #1a1226;
+  --color-border-default: #2c1f40;
+  --color-border-muted: #2c1f40;
+  --color-neutral-muted: rgba(155, 92, 255, 0.2);
+  --color-accent-fg: #c29bff;
+  --color-accent-emphasis: #9b5cff;
+  --color-accent-muted: rgba(155, 92, 255, 0.4);
+  --color-accent-subtle: rgba(155, 92, 255, 0.1);
+  --color-danger-fg: #ff7b8a;
+  --color-success-fg: #7ee0a1;
+  --color-primer-shadow-focus: 0 0 0 3px rgba(155, 92, 255, 0.4);
+  color-scheme: dark;
+}
