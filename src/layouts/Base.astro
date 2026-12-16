@@ -8,7 +8,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = 'Notes on coding and AI by Danny Battison.' } = Astro.props;
+const { title, description = 'Side projects, AI workflows, and reverse engineering games, by Danny Battison.' } = Astro.props;
 const fullTitle = title ? `${title} – blog.danny.gg` : 'blog.danny.gg';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
