@@ -1,7 +1,7 @@
 ---
 title: Obligatory "hello world"
 description: 300th blog, 1st post.
-date: 2026-12-16
+date: 2026-12-16T21:35:56Z
 cover: ../../assets/covers/obligatory-hello-world.gif
 tags: [meta]
 ---
