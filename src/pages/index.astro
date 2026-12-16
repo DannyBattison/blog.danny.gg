@@ -9,17 +9,19 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base>
-  <h1><span class="kw">const</span> blog = <span class="str">"coding &amp; ai"</span>;</h1>
-  <p class="muted">// notes from building software and poking at AI</p>
+  <section class="hero">
+    <h1>Notes on coding &amp; AI</h1>
+    <p>Building software and poking at AI, by Danny Battison.</p>
+  </section>
   <ul class="posts">
     {
       posts.map((p) => (
         <li>
-          <time datetime={fmt(p.data.date)}>{fmt(p.data.date)}</time>
-          <div>
-            <a href={`/posts/${p.id}/`}>{p.data.title}</a>
-            <p class="muted">{p.data.description}</p>
-          </div>
+          <a class="post-card" href={`/posts/${p.id}/`}>
+            <time datetime={fmt(p.data.date)}>{fmt(p.data.date)}</time>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.description}</p>
+          </a>
         </li>
       ))
     }
