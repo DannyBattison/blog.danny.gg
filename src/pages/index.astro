@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { isoDate, prettyDate } from '../lib/date';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base>
@@ -18,7 +18,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
       posts.map((p) => (
         <li>
           <a class="post-card" href={`/posts/${p.id}/`}>
-            <time datetime={fmt(p.data.date)}>{fmt(p.data.date)}</time>
+            <time datetime={isoDate(p.data.date)}>{prettyDate(p.data.date)}</time>
             <h2>{p.data.title}</h2>
             <p>{p.data.description}</p>
           </a>
