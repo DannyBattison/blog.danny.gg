@@ -1,7 +1,7 @@
 ---
 title: Streaming games from PC to Steam Deck properly
 description: Streaming from my PC to my Steam Deck is janky, especially since my monitor is ultrawide and my TV is 4k. Here's how I fixed it.
-date: 2026-12-16
+date: 2026-12-16T21:57:17Z
 cover: ../../assets/covers/streaming-games-to-steam-deck.jpg
 tags: [gaming, tools, dev, c]
 ---
