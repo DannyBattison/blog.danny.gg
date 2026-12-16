@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Giscus from '../../components/Giscus.astro';
+import { isoDate, prettyDate } from '../../lib/date';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', (p) => !p.data.draft);
@@ -11,7 +12,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, remarkPluginFrontmatter } = await render(post);
-const date = post.data.date.toISOString().slice(0, 10);
+const date = isoDate(post.data.date);
 ---
 
 <Base title={post.data.title} description={post.data.description}>
@@ -19,7 +20,7 @@ const date = post.data.date.toISOString().slice(0, 10);
     <header class="post-head">
       <h1>{post.data.title}</h1>
       <p class="muted">
-        <time datetime={date}>{date}</time>
+        <time datetime={date}>{prettyDate(post.data.date)}</time>
         {post.data.tags.map((t) => <span class="tag">#{t}</span>)}
       </p>
     </header>
